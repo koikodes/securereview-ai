@@ -1,0 +1,1680 @@
+{
+ "any_finding (original)": {
+  "overall": {
+   "snyk": {
+    "TP": 56,
+    "FP": 33,
+    "TN": 31,
+    "FN": 8,
+    "recall": 0.875,
+    "recall_ci": [
+     0.7722543808249782,
+     0.9352775736983887
+    ],
+    "precision": 0.6292134831460674,
+    "precision_ci": [
+     0.5254704669038026,
+     0.7222636841655707
+    ],
+    "fpr": 0.515625,
+    "fpr_ci": [
+     0.3958160138876424,
+     0.6336644842174978
+    ],
+    "f1": 0.7320261437908497
+   },
+   "semgrep": {
+    "TP": 59,
+    "FP": 28,
+    "TN": 36,
+    "FN": 5,
+    "recall": 0.921875,
+    "recall_ci": [
+     0.8298046255332168,
+     0.9661688233055712
+    ],
+    "precision": 0.6781609195402298,
+    "precision_ci": [
+     0.5742610898711977,
+     0.7669927867371491
+    ],
+    "fpr": 0.4375,
+    "fpr_ci": [
+     0.3229400962171096,
+     0.5591379113623292
+    ],
+    "f1": 0.7814569536423841
+   },
+   "paired": {
+    "both_correct": 70,
+    "only_snyk": 17,
+    "only_semgrep": 25,
+    "both_wrong": 16,
+    "n": 128,
+    "mcnemar_p": 0.27995623852893914,
+    "diff_snyk_minus_semgrep": -0.0625,
+    "diff_ci": [
+     -0.15970254692295038,
+     0.036251979987052305
+    ]
+   }
+  },
+  "by_category": {
+   "Command Injection (CWE-78)": {
+    "snyk": {
+     "TP": 7,
+     "FP": 2,
+     "TN": 6,
+     "FN": 1,
+     "recall": 0.875,
+     "recall_ci": [
+      0.5291118149439162,
+      0.9775825088000281
+     ],
+     "precision": 0.7777777777777778,
+     "precision_ci": [
+      0.4525889666922117,
+      0.9367748934594303
+     ],
+     "fpr": 0.25,
+     "fpr_ci": [
+      0.07147921209795555,
+      0.5907245720727483
+     ],
+     "f1": 0.823529411764706
+    },
+    "semgrep": {
+     "TP": 8,
+     "FP": 7,
+     "TN": 1,
+     "FN": 0,
+     "recall": 1.0,
+     "recall_ci": [
+      0.6755924316585924,
+      1.0
+     ],
+     "precision": 0.5333333333333333,
+     "precision_ci": [
+      0.3011697987531101,
+      0.751904647673791
+     ],
+     "fpr": 0.875,
+     "fpr_ci": [
+      0.5291118149439162,
+      0.9775825088000281
+     ],
+     "f1": 0.6956521739130436
+    },
+    "paired": {
+     "both_correct": 7,
+     "only_snyk": 6,
+     "only_semgrep": 2,
+     "both_wrong": 1,
+     "n": 16,
+     "mcnemar_p": 0.2890625,
+     "diff_snyk_minus_semgrep": 0.25,
+     "diff_ci": [
+      -0.08407187202689792,
+      0.5214239118498574
+     ]
+    }
+   },
+   "Cross-Site Scripting / XSS (CWE-79)": {
+    "snyk": {
+     "TP": 7,
+     "FP": 2,
+     "TN": 6,
+     "FN": 1,
+     "recall": 0.875,
+     "recall_ci": [
+      0.5291118149439162,
+      0.9775825088000281
+     ],
+     "precision": 0.7777777777777778,
+     "precision_ci": [
+      0.4525889666922117,
+      0.9367748934594303
+     ],
+     "fpr": 0.25,
+     "fpr_ci": [
+      0.07147921209795555,
+      0.5907245720727483
+     ],
+     "f1": 0.823529411764706
+    },
+    "semgrep": {
+     "TP": 7,
+     "FP": 3,
+     "TN": 5,
+     "FN": 1,
+     "recall": 0.875,
+     "recall_ci": [
+      0.5291118149439162,
+      0.9775825088000281
+     ],
+     "precision": 0.7,
+     "precision_ci": [
+      0.3967781453459709,
+      0.892208733443606
+     ],
+     "fpr": 0.375,
+     "fpr_ci": [
+      0.13684428473912286,
+      0.694257607346229
+     ],
+     "f1": 0.7777777777777777
+    },
+    "paired": {
+     "both_correct": 11,
+     "only_snyk": 2,
+     "only_semgrep": 1,
+     "both_wrong": 2,
+     "n": 16,
+     "mcnemar_p": 1.0,
+     "diff_snyk_minus_semgrep": 0.0625,
+     "diff_ci": [
+      -0.15561409317859154,
+      0.2798987668942057
+     ]
+    }
+   },
+   "Path Traversal (CWE-22)": {
+    "snyk": {
+     "TP": 6,
+     "FP": 4,
+     "TN": 4,
+     "FN": 2,
+     "recall": 0.75,
+     "recall_ci": [
+      0.40927542792725174,
+      0.9285207879020445
+     ],
+     "precision": 0.6,
+     "precision_ci": [
+      0.3126737679211953,
+      0.831819671473593
+     ],
+     "fpr": 0.5,
+     "fpr_ci": [
+      0.21521606069626764,
+      0.7847839393037324
+     ],
+     "f1": 0.6666666666666665
+    },
+    "semgrep": {
+     "TP": 8,
+     "FP": 6,
+     "TN": 2,
+     "FN": 0,
+     "recall": 1.0,
+     "recall_ci": [
+      0.6755924316585924,
+      1.0
+     ],
+     "precision": 0.5714285714285714,
+     "precision_ci": [
+      0.3259064441752893,
+      0.7861920121957136
+     ],
+     "fpr": 0.75,
+     "fpr_ci": [
+      0.40927542792725174,
+      0.9285207879020445
+     ],
+     "f1": 0.7272727272727273
+    },
+    "paired": {
+     "both_correct": 7,
+     "only_snyk": 3,
+     "only_semgrep": 3,
+     "both_wrong": 3,
+     "n": 16,
+     "mcnemar_p": 1.0,
+     "diff_snyk_minus_semgrep": 0.0,
+     "diff_ci": [
+      -0.2737619897945172,
+      0.2737619897945172
+     ]
+    }
+   },
+   "SQL Injection (CWE-89)": {
+    "snyk": {
+     "TP": 7,
+     "FP": 4,
+     "TN": 4,
+     "FN": 1,
+     "recall": 0.875,
+     "recall_ci": [
+      0.5291118149439162,
+      0.9775825088000281
+     ],
+     "precision": 0.6363636363636364,
+     "precision_ci": [
+      0.35380117262012434,
+      0.8483352901086686
+     ],
+     "fpr": 0.5,
+     "fpr_ci": [
+      0.21521606069626764,
+      0.7847839393037324
+     ],
+     "f1": 0.7368421052631579
+    },
+    "semgrep": {
+     "TP": 8,
+     "FP": 6,
+     "TN": 2,
+     "FN": 0,
+     "recall": 1.0,
+     "recall_ci": [
+      0.6755924316585924,
+      1.0
+     ],
+     "precision": 0.5714285714285714,
+     "precision_ci": [
+      0.3259064441752893,
+      0.7861920121957136
+     ],
+     "fpr": 0.75,
+     "fpr_ci": [
+      0.40927542792725174,
+      0.9285207879020445
+     ],
+     "f1": 0.7272727272727273
+    },
+    "paired": {
+     "both_correct": 8,
+     "only_snyk": 3,
+     "only_semgrep": 2,
+     "both_wrong": 3,
+     "n": 16,
+     "mcnemar_p": 1.0,
+     "diff_snyk_minus_semgrep": 0.0625,
+     "diff_ci": [
+      -0.19523167171972622,
+      0.30860981942656324
+     ]
+    }
+   },
+   "Trust Boundary Violation (CWE-501)": {
+    "snyk": {
+     "TP": 7,
+     "FP": 5,
+     "TN": 3,
+     "FN": 1,
+     "recall": 0.875,
+     "recall_ci": [
+      0.5291118149439162,
+      0.9775825088000281
+     ],
+     "precision": 0.5833333333333334,
+     "precision_ci": [
+      0.31951131084242423,
+      0.8067396875653928
+     ],
+     "fpr": 0.625,
+     "fpr_ci": [
+      0.30574239265377096,
+      0.8631557152608771
+     ],
+     "f1": 0.7000000000000001
+    },
+    "semgrep": {
+     "TP": 6,
+     "FP": 6,
+     "TN": 2,
+     "FN": 2,
+     "recall": 0.75,
+     "recall_ci": [
+      0.40927542792725174,
+      0.9285207879020445
+     ],
+     "precision": 0.5,
+     "precision_ci": [
+      0.25378159616252394,
+      0.7462184038374761
+     ],
+     "fpr": 0.75,
+     "fpr_ci": [
+      0.40927542792725174,
+      0.9285207879020445
+     ],
+     "f1": 0.6
+    },
+    "paired": {
+     "both_correct": 7,
+     "only_snyk": 3,
+     "only_semgrep": 1,
+     "both_wrong": 5,
+     "n": 16,
+     "mcnemar_p": 0.625,
+     "diff_snyk_minus_semgrep": 0.125,
+     "diff_ci": [
+      -0.10108560307689435,
+      0.32836892129101913
+     ]
+    }
+   },
+   "Weak Cryptography (CWE-327)": {
+    "snyk": {
+     "TP": 8,
+     "FP": 8,
+     "TN": 0,
+     "FN": 0,
+     "recall": 1.0,
+     "recall_ci": [
+      0.6755924316585924,
+      1.0
+     ],
+     "precision": 0.5,
+     "precision_ci": [
+      0.27999563470387406,
+      0.7200043652961259
+     ],
+     "fpr": 1.0,
+     "fpr_ci": [
+      0.6755924316585924,
+      1.0
+     ],
+     "f1": 0.6666666666666666
+    },
+    "semgrep": {
+     "TP": 8,
+     "FP": 0,
+     "TN": 8,
+     "FN": 0,
+     "recall": 1.0,
+     "recall_ci": [
+      0.6755924316585924,
+      1.0
+     ],
+     "precision": 1.0,
+     "precision_ci": [
+      0.6755924316585924,
+      1.0
+     ],
+     "fpr": 0.0,
+     "fpr_ci": [
+      0.0,
+      0.3244075683414076
+     ],
+     "f1": 1.0
+    },
+    "paired": {
+     "both_correct": 8,
+     "only_snyk": 0,
+     "only_semgrep": 8,
+     "both_wrong": 0,
+     "n": 16,
+     "mcnemar_p": 0.0078125,
+     "diff_snyk_minus_semgrep": -0.5,
+     "diff_ci": [
+      -0.7200043652961259,
+      -0.20693711312249918
+     ]
+    }
+   },
+   "Weak Hashing (CWE-328)": {
+    "snyk": {
+     "TP": 6,
+     "FP": 0,
+     "TN": 8,
+     "FN": 2,
+     "recall": 0.75,
+     "recall_ci": [
+      0.40927542792725174,
+      0.9285207879020445
+     ],
+     "precision": 1.0,
+     "precision_ci": [
+      0.6096657083436265,
+      1.0
+     ],
+     "fpr": 0.0,
+     "fpr_ci": [
+      0.0,
+      0.3244075683414076
+     ],
+     "f1": 0.8571428571428571
+    },
+    "semgrep": {
+     "TP": 6,
+     "FP": 0,
+     "TN": 8,
+     "FN": 2,
+     "recall": 0.75,
+     "recall_ci": [
+      0.40927542792725174,
+      0.9285207879020445
+     ],
+     "precision": 1.0,
+     "precision_ci": [
+      0.6096657083436265,
+      1.0
+     ],
+     "fpr": 0.0,
+     "fpr_ci": [
+      0.0,
+      0.3244075683414076
+     ],
+     "f1": 0.8571428571428571
+    },
+    "paired": {
+     "both_correct": 14,
+     "only_snyk": 0,
+     "only_semgrep": 0,
+     "both_wrong": 2,
+     "n": 16,
+     "mcnemar_p": 1.0,
+     "diff_snyk_minus_semgrep": 0.0,
+     "diff_ci": [
+      -0.1452057622480536,
+      0.1452057622480536
+     ]
+    }
+   },
+   "Weak Randomness (CWE-330)": {
+    "snyk": {
+     "TP": 8,
+     "FP": 8,
+     "TN": 0,
+     "FN": 0,
+     "recall": 1.0,
+     "recall_ci": [
+      0.6755924316585924,
+      1.0
+     ],
+     "precision": 0.5,
+     "precision_ci": [
+      0.27999563470387406,
+      0.7200043652961259
+     ],
+     "fpr": 1.0,
+     "fpr_ci": [
+      0.6755924316585924,
+      1.0
+     ],
+     "f1": 0.6666666666666666
+    },
+    "semgrep": {
+     "TP": 8,
+     "FP": 0,
+     "TN": 8,
+     "FN": 0,
+     "recall": 1.0,
+     "recall_ci": [
+      0.6755924316585924,
+      1.0
+     ],
+     "precision": 1.0,
+     "precision_ci": [
+      0.6755924316585924,
+      1.0
+     ],
+     "fpr": 0.0,
+     "fpr_ci": [
+      0.0,
+      0.3244075683414076
+     ],
+     "f1": 1.0
+    },
+    "paired": {
+     "both_correct": 8,
+     "only_snyk": 0,
+     "only_semgrep": 8,
+     "both_wrong": 0,
+     "n": 16,
+     "mcnemar_p": 0.0078125,
+     "diff_snyk_minus_semgrep": -0.5,
+     "diff_ci": [
+      -0.7200043652961259,
+      -0.20693711312249918
+     ]
+    }
+   }
+  },
+  "bootstrap_diff_ci": [
+   -0.15625,
+   0.03125
+  ]
+ },
+ "target_strict (PRIMARY)": {
+  "overall": {
+   "snyk": {
+    "TP": 50,
+    "FP": 17,
+    "TN": 47,
+    "FN": 14,
+    "recall": 0.78125,
+    "recall_ci": [
+     0.6656721594362567,
+     0.8649768064562686
+    ],
+    "precision": 0.746268656716418,
+    "precision_ci": [
+     0.6307080536302594,
+     0.8351208623904534
+    ],
+    "fpr": 0.265625,
+    "fpr_ci": [
+     0.17296379013909535,
+     0.38482873828380015
+    ],
+    "f1": 0.7633587786259542
+   },
+   "semgrep": {
+    "TP": 48,
+    "FP": 27,
+    "TN": 37,
+    "FN": 16,
+    "recall": 0.75,
+    "recall_ci": [
+     0.6318372344143515,
+     0.8398507352678932
+    ],
+    "precision": 0.64,
+    "precision_ci": [
+     0.5270066122886542,
+     0.7393507116114234
+    ],
+    "fpr": 0.421875,
+    "fpr_ci": [
+     0.30869782393295747,
+     0.5438996855413409
+    ],
+    "f1": 0.6906474820143884
+   },
+   "paired": {
+    "both_correct": 69,
+    "only_snyk": 28,
+    "only_semgrep": 16,
+    "both_wrong": 15,
+    "n": 128,
+    "mcnemar_p": 0.09614175442061423,
+    "diff_snyk_minus_semgrep": 0.09375,
+    "diff_ci": [
+     -0.007037990225866347,
+     0.19210888589398897
+    ]
+   }
+  },
+  "by_category": {
+   "Command Injection (CWE-78)": {
+    "snyk": {
+     "TP": 7,
+     "FP": 2,
+     "TN": 6,
+     "FN": 1,
+     "recall": 0.875,
+     "recall_ci": [
+      0.5291118149439162,
+      0.9775825088000281
+     ],
+     "precision": 0.7777777777777778,
+     "precision_ci": [
+      0.4525889666922117,
+      0.9367748934594303
+     ],
+     "fpr": 0.25,
+     "fpr_ci": [
+      0.07147921209795555,
+      0.5907245720727483
+     ],
+     "f1": 0.823529411764706
+    },
+    "semgrep": {
+     "TP": 8,
+     "FP": 7,
+     "TN": 1,
+     "FN": 0,
+     "recall": 1.0,
+     "recall_ci": [
+      0.6755924316585924,
+      1.0
+     ],
+     "precision": 0.5333333333333333,
+     "precision_ci": [
+      0.3011697987531101,
+      0.751904647673791
+     ],
+     "fpr": 0.875,
+     "fpr_ci": [
+      0.5291118149439162,
+      0.9775825088000281
+     ],
+     "f1": 0.6956521739130436
+    },
+    "paired": {
+     "both_correct": 7,
+     "only_snyk": 6,
+     "only_semgrep": 2,
+     "both_wrong": 1,
+     "n": 16,
+     "mcnemar_p": 0.2890625,
+     "diff_snyk_minus_semgrep": 0.25,
+     "diff_ci": [
+      -0.08407187202689792,
+      0.5214239118498574
+     ]
+    }
+   },
+   "Cross-Site Scripting / XSS (CWE-79)": {
+    "snyk": {
+     "TP": 7,
+     "FP": 2,
+     "TN": 6,
+     "FN": 1,
+     "recall": 0.875,
+     "recall_ci": [
+      0.5291118149439162,
+      0.9775825088000281
+     ],
+     "precision": 0.7777777777777778,
+     "precision_ci": [
+      0.4525889666922117,
+      0.9367748934594303
+     ],
+     "fpr": 0.25,
+     "fpr_ci": [
+      0.07147921209795555,
+      0.5907245720727483
+     ],
+     "f1": 0.823529411764706
+    },
+    "semgrep": {
+     "TP": 7,
+     "FP": 3,
+     "TN": 5,
+     "FN": 1,
+     "recall": 0.875,
+     "recall_ci": [
+      0.5291118149439162,
+      0.9775825088000281
+     ],
+     "precision": 0.7,
+     "precision_ci": [
+      0.3967781453459709,
+      0.892208733443606
+     ],
+     "fpr": 0.375,
+     "fpr_ci": [
+      0.13684428473912286,
+      0.694257607346229
+     ],
+     "f1": 0.7777777777777777
+    },
+    "paired": {
+     "both_correct": 11,
+     "only_snyk": 2,
+     "only_semgrep": 1,
+     "both_wrong": 2,
+     "n": 16,
+     "mcnemar_p": 1.0,
+     "diff_snyk_minus_semgrep": 0.0625,
+     "diff_ci": [
+      -0.15561409317859154,
+      0.2798987668942057
+     ]
+    }
+   },
+   "Path Traversal (CWE-22)": {
+    "snyk": {
+     "TP": 6,
+     "FP": 4,
+     "TN": 4,
+     "FN": 2,
+     "recall": 0.75,
+     "recall_ci": [
+      0.40927542792725174,
+      0.9285207879020445
+     ],
+     "precision": 0.6,
+     "precision_ci": [
+      0.3126737679211953,
+      0.831819671473593
+     ],
+     "fpr": 0.5,
+     "fpr_ci": [
+      0.21521606069626764,
+      0.7847839393037324
+     ],
+     "f1": 0.6666666666666665
+    },
+    "semgrep": {
+     "TP": 8,
+     "FP": 6,
+     "TN": 2,
+     "FN": 0,
+     "recall": 1.0,
+     "recall_ci": [
+      0.6755924316585924,
+      1.0
+     ],
+     "precision": 0.5714285714285714,
+     "precision_ci": [
+      0.3259064441752893,
+      0.7861920121957136
+     ],
+     "fpr": 0.75,
+     "fpr_ci": [
+      0.40927542792725174,
+      0.9285207879020445
+     ],
+     "f1": 0.7272727272727273
+    },
+    "paired": {
+     "both_correct": 7,
+     "only_snyk": 3,
+     "only_semgrep": 3,
+     "both_wrong": 3,
+     "n": 16,
+     "mcnemar_p": 1.0,
+     "diff_snyk_minus_semgrep": 0.0,
+     "diff_ci": [
+      -0.2737619897945172,
+      0.2737619897945172
+     ]
+    }
+   },
+   "SQL Injection (CWE-89)": {
+    "snyk": {
+     "TP": 7,
+     "FP": 4,
+     "TN": 4,
+     "FN": 1,
+     "recall": 0.875,
+     "recall_ci": [
+      0.5291118149439162,
+      0.9775825088000281
+     ],
+     "precision": 0.6363636363636364,
+     "precision_ci": [
+      0.35380117262012434,
+      0.8483352901086686
+     ],
+     "fpr": 0.5,
+     "fpr_ci": [
+      0.21521606069626764,
+      0.7847839393037324
+     ],
+     "f1": 0.7368421052631579
+    },
+    "semgrep": {
+     "TP": 8,
+     "FP": 6,
+     "TN": 2,
+     "FN": 0,
+     "recall": 1.0,
+     "recall_ci": [
+      0.6755924316585924,
+      1.0
+     ],
+     "precision": 0.5714285714285714,
+     "precision_ci": [
+      0.3259064441752893,
+      0.7861920121957136
+     ],
+     "fpr": 0.75,
+     "fpr_ci": [
+      0.40927542792725174,
+      0.9285207879020445
+     ],
+     "f1": 0.7272727272727273
+    },
+    "paired": {
+     "both_correct": 8,
+     "only_snyk": 3,
+     "only_semgrep": 2,
+     "both_wrong": 3,
+     "n": 16,
+     "mcnemar_p": 1.0,
+     "diff_snyk_minus_semgrep": 0.0625,
+     "diff_ci": [
+      -0.19523167171972622,
+      0.30860981942656324
+     ]
+    }
+   },
+   "Trust Boundary Violation (CWE-501)": {
+    "snyk": {
+     "TP": 7,
+     "FP": 5,
+     "TN": 3,
+     "FN": 1,
+     "recall": 0.875,
+     "recall_ci": [
+      0.5291118149439162,
+      0.9775825088000281
+     ],
+     "precision": 0.5833333333333334,
+     "precision_ci": [
+      0.31951131084242423,
+      0.8067396875653928
+     ],
+     "fpr": 0.625,
+     "fpr_ci": [
+      0.30574239265377096,
+      0.8631557152608771
+     ],
+     "f1": 0.7000000000000001
+    },
+    "semgrep": {
+     "TP": 3,
+     "FP": 5,
+     "TN": 3,
+     "FN": 5,
+     "recall": 0.375,
+     "recall_ci": [
+      0.13684428473912286,
+      0.694257607346229
+     ],
+     "precision": 0.375,
+     "precision_ci": [
+      0.13684428473912286,
+      0.694257607346229
+     ],
+     "fpr": 0.625,
+     "fpr_ci": [
+      0.30574239265377096,
+      0.8631557152608771
+     ],
+     "f1": 0.375
+    },
+    "paired": {
+     "both_correct": 4,
+     "only_snyk": 6,
+     "only_semgrep": 2,
+     "both_wrong": 4,
+     "n": 16,
+     "mcnemar_p": 0.2890625,
+     "diff_snyk_minus_semgrep": 0.25,
+     "diff_ci": [
+      -0.0759754461171755,
+      0.5098458329309783
+     ]
+    }
+   },
+   "Weak Cryptography (CWE-327)": {
+    "snyk": {
+     "TP": 8,
+     "FP": 0,
+     "TN": 8,
+     "FN": 0,
+     "recall": 1.0,
+     "recall_ci": [
+      0.6755924316585924,
+      1.0
+     ],
+     "precision": 1.0,
+     "precision_ci": [
+      0.6755924316585924,
+      1.0
+     ],
+     "fpr": 0.0,
+     "fpr_ci": [
+      0.0,
+      0.3244075683414076
+     ],
+     "f1": 1.0
+    },
+    "semgrep": {
+     "TP": 0,
+     "FP": 0,
+     "TN": 8,
+     "FN": 8,
+     "recall": 0.0,
+     "recall_ci": [
+      0.0,
+      0.3244075683414076
+     ],
+     "precision": null,
+     "precision_ci": [
+      null,
+      null
+     ],
+     "fpr": 0.0,
+     "fpr_ci": [
+      0.0,
+      0.3244075683414076
+     ],
+     "f1": null
+    },
+    "paired": {
+     "both_correct": 8,
+     "only_snyk": 8,
+     "only_semgrep": 0,
+     "both_wrong": 0,
+     "n": 16,
+     "mcnemar_p": 0.0078125,
+     "diff_snyk_minus_semgrep": 0.5,
+     "diff_ci": [
+      0.20693711312249918,
+      0.7200043652961259
+     ]
+    }
+   },
+   "Weak Hashing (CWE-328)": {
+    "snyk": {
+     "TP": 0,
+     "FP": 0,
+     "TN": 8,
+     "FN": 8,
+     "recall": 0.0,
+     "recall_ci": [
+      0.0,
+      0.3244075683414076
+     ],
+     "precision": null,
+     "precision_ci": [
+      null,
+      null
+     ],
+     "fpr": 0.0,
+     "fpr_ci": [
+      0.0,
+      0.3244075683414076
+     ],
+     "f1": null
+    },
+    "semgrep": {
+     "TP": 6,
+     "FP": 0,
+     "TN": 8,
+     "FN": 2,
+     "recall": 0.75,
+     "recall_ci": [
+      0.40927542792725174,
+      0.9285207879020445
+     ],
+     "precision": 1.0,
+     "precision_ci": [
+      0.6096657083436265,
+      1.0
+     ],
+     "fpr": 0.0,
+     "fpr_ci": [
+      0.0,
+      0.3244075683414076
+     ],
+     "f1": 0.8571428571428571
+    },
+    "paired": {
+     "both_correct": 8,
+     "only_snyk": 0,
+     "only_semgrep": 6,
+     "both_wrong": 2,
+     "n": 16,
+     "mcnemar_p": 0.03125,
+     "diff_snyk_minus_semgrep": -0.375,
+     "diff_ci": [
+      -0.5788002438364661,
+      -0.12080716729824631
+     ]
+    }
+   },
+   "Weak Randomness (CWE-330)": {
+    "snyk": {
+     "TP": 8,
+     "FP": 0,
+     "TN": 8,
+     "FN": 0,
+     "recall": 1.0,
+     "recall_ci": [
+      0.6755924316585924,
+      1.0
+     ],
+     "precision": 1.0,
+     "precision_ci": [
+      0.6755924316585924,
+      1.0
+     ],
+     "fpr": 0.0,
+     "fpr_ci": [
+      0.0,
+      0.3244075683414076
+     ],
+     "f1": 1.0
+    },
+    "semgrep": {
+     "TP": 8,
+     "FP": 0,
+     "TN": 8,
+     "FN": 0,
+     "recall": 1.0,
+     "recall_ci": [
+      0.6755924316585924,
+      1.0
+     ],
+     "precision": 1.0,
+     "precision_ci": [
+      0.6755924316585924,
+      1.0
+     ],
+     "fpr": 0.0,
+     "fpr_ci": [
+      0.0,
+      0.3244075683414076
+     ],
+     "f1": 1.0
+    },
+    "paired": {
+     "both_correct": 16,
+     "only_snyk": 0,
+     "only_semgrep": 0,
+     "both_wrong": 0,
+     "n": 16,
+     "mcnemar_p": 1.0,
+     "diff_snyk_minus_semgrep": 0.0,
+     "diff_ci": [
+      -0.19360768299740494,
+      0.19360768299740494
+     ]
+    }
+   }
+  },
+  "bootstrap_diff_ci": [
+   -0.0078125,
+   0.1953125
+  ]
+ },
+ "target_related (sensitivity)": {
+  "overall": {
+   "snyk": {
+    "TP": 56,
+    "FP": 17,
+    "TN": 47,
+    "FN": 8,
+    "recall": 0.875,
+    "recall_ci": [
+     0.7722543808249782,
+     0.9352775736983887
+    ],
+    "precision": 0.7671232876712328,
+    "precision_ci": [
+     0.6583273386316199,
+     0.8492111772657273
+    ],
+    "fpr": 0.265625,
+    "fpr_ci": [
+     0.17296379013909535,
+     0.38482873828380015
+    ],
+    "f1": 0.8175182481751825
+   },
+   "semgrep": {
+    "TP": 56,
+    "FP": 27,
+    "TN": 37,
+    "FN": 8,
+    "recall": 0.875,
+    "recall_ci": [
+     0.7722543808249782,
+     0.9352775736983887
+    ],
+    "precision": 0.6746987951807228,
+    "precision_ci": [
+     0.5681352159800528,
+     0.7658066635505552
+    ],
+    "fpr": 0.421875,
+    "fpr_ci": [
+     0.30869782393295747,
+     0.5438996855413409
+    ],
+    "f1": 0.761904761904762
+   },
+   "paired": {
+    "both_correct": 83,
+    "only_snyk": 20,
+    "only_semgrep": 10,
+    "both_wrong": 15,
+    "n": 128,
+    "mcnemar_p": 0.09873714670538902,
+    "diff_snyk_minus_semgrep": 0.078125,
+    "diff_ci": [
+     -0.005131505803495917,
+     0.16090748940237778
+    ]
+   }
+  },
+  "by_category": {
+   "Command Injection (CWE-78)": {
+    "snyk": {
+     "TP": 7,
+     "FP": 2,
+     "TN": 6,
+     "FN": 1,
+     "recall": 0.875,
+     "recall_ci": [
+      0.5291118149439162,
+      0.9775825088000281
+     ],
+     "precision": 0.7777777777777778,
+     "precision_ci": [
+      0.4525889666922117,
+      0.9367748934594303
+     ],
+     "fpr": 0.25,
+     "fpr_ci": [
+      0.07147921209795555,
+      0.5907245720727483
+     ],
+     "f1": 0.823529411764706
+    },
+    "semgrep": {
+     "TP": 8,
+     "FP": 7,
+     "TN": 1,
+     "FN": 0,
+     "recall": 1.0,
+     "recall_ci": [
+      0.6755924316585924,
+      1.0
+     ],
+     "precision": 0.5333333333333333,
+     "precision_ci": [
+      0.3011697987531101,
+      0.751904647673791
+     ],
+     "fpr": 0.875,
+     "fpr_ci": [
+      0.5291118149439162,
+      0.9775825088000281
+     ],
+     "f1": 0.6956521739130436
+    },
+    "paired": {
+     "both_correct": 7,
+     "only_snyk": 6,
+     "only_semgrep": 2,
+     "both_wrong": 1,
+     "n": 16,
+     "mcnemar_p": 0.2890625,
+     "diff_snyk_minus_semgrep": 0.25,
+     "diff_ci": [
+      -0.08407187202689792,
+      0.5214239118498574
+     ]
+    }
+   },
+   "Cross-Site Scripting / XSS (CWE-79)": {
+    "snyk": {
+     "TP": 7,
+     "FP": 2,
+     "TN": 6,
+     "FN": 1,
+     "recall": 0.875,
+     "recall_ci": [
+      0.5291118149439162,
+      0.9775825088000281
+     ],
+     "precision": 0.7777777777777778,
+     "precision_ci": [
+      0.4525889666922117,
+      0.9367748934594303
+     ],
+     "fpr": 0.25,
+     "fpr_ci": [
+      0.07147921209795555,
+      0.5907245720727483
+     ],
+     "f1": 0.823529411764706
+    },
+    "semgrep": {
+     "TP": 7,
+     "FP": 3,
+     "TN": 5,
+     "FN": 1,
+     "recall": 0.875,
+     "recall_ci": [
+      0.5291118149439162,
+      0.9775825088000281
+     ],
+     "precision": 0.7,
+     "precision_ci": [
+      0.3967781453459709,
+      0.892208733443606
+     ],
+     "fpr": 0.375,
+     "fpr_ci": [
+      0.13684428473912286,
+      0.694257607346229
+     ],
+     "f1": 0.7777777777777777
+    },
+    "paired": {
+     "both_correct": 11,
+     "only_snyk": 2,
+     "only_semgrep": 1,
+     "both_wrong": 2,
+     "n": 16,
+     "mcnemar_p": 1.0,
+     "diff_snyk_minus_semgrep": 0.0625,
+     "diff_ci": [
+      -0.15561409317859154,
+      0.2798987668942057
+     ]
+    }
+   },
+   "Path Traversal (CWE-22)": {
+    "snyk": {
+     "TP": 6,
+     "FP": 4,
+     "TN": 4,
+     "FN": 2,
+     "recall": 0.75,
+     "recall_ci": [
+      0.40927542792725174,
+      0.9285207879020445
+     ],
+     "precision": 0.6,
+     "precision_ci": [
+      0.3126737679211953,
+      0.831819671473593
+     ],
+     "fpr": 0.5,
+     "fpr_ci": [
+      0.21521606069626764,
+      0.7847839393037324
+     ],
+     "f1": 0.6666666666666665
+    },
+    "semgrep": {
+     "TP": 8,
+     "FP": 6,
+     "TN": 2,
+     "FN": 0,
+     "recall": 1.0,
+     "recall_ci": [
+      0.6755924316585924,
+      1.0
+     ],
+     "precision": 0.5714285714285714,
+     "precision_ci": [
+      0.3259064441752893,
+      0.7861920121957136
+     ],
+     "fpr": 0.75,
+     "fpr_ci": [
+      0.40927542792725174,
+      0.9285207879020445
+     ],
+     "f1": 0.7272727272727273
+    },
+    "paired": {
+     "both_correct": 7,
+     "only_snyk": 3,
+     "only_semgrep": 3,
+     "both_wrong": 3,
+     "n": 16,
+     "mcnemar_p": 1.0,
+     "diff_snyk_minus_semgrep": 0.0,
+     "diff_ci": [
+      -0.2737619897945172,
+      0.2737619897945172
+     ]
+    }
+   },
+   "SQL Injection (CWE-89)": {
+    "snyk": {
+     "TP": 7,
+     "FP": 4,
+     "TN": 4,
+     "FN": 1,
+     "recall": 0.875,
+     "recall_ci": [
+      0.5291118149439162,
+      0.9775825088000281
+     ],
+     "precision": 0.6363636363636364,
+     "precision_ci": [
+      0.35380117262012434,
+      0.8483352901086686
+     ],
+     "fpr": 0.5,
+     "fpr_ci": [
+      0.21521606069626764,
+      0.7847839393037324
+     ],
+     "f1": 0.7368421052631579
+    },
+    "semgrep": {
+     "TP": 8,
+     "FP": 6,
+     "TN": 2,
+     "FN": 0,
+     "recall": 1.0,
+     "recall_ci": [
+      0.6755924316585924,
+      1.0
+     ],
+     "precision": 0.5714285714285714,
+     "precision_ci": [
+      0.3259064441752893,
+      0.7861920121957136
+     ],
+     "fpr": 0.75,
+     "fpr_ci": [
+      0.40927542792725174,
+      0.9285207879020445
+     ],
+     "f1": 0.7272727272727273
+    },
+    "paired": {
+     "both_correct": 8,
+     "only_snyk": 3,
+     "only_semgrep": 2,
+     "both_wrong": 3,
+     "n": 16,
+     "mcnemar_p": 1.0,
+     "diff_snyk_minus_semgrep": 0.0625,
+     "diff_ci": [
+      -0.19523167171972622,
+      0.30860981942656324
+     ]
+    }
+   },
+   "Trust Boundary Violation (CWE-501)": {
+    "snyk": {
+     "TP": 7,
+     "FP": 5,
+     "TN": 3,
+     "FN": 1,
+     "recall": 0.875,
+     "recall_ci": [
+      0.5291118149439162,
+      0.9775825088000281
+     ],
+     "precision": 0.5833333333333334,
+     "precision_ci": [
+      0.31951131084242423,
+      0.8067396875653928
+     ],
+     "fpr": 0.625,
+     "fpr_ci": [
+      0.30574239265377096,
+      0.8631557152608771
+     ],
+     "f1": 0.7000000000000001
+    },
+    "semgrep": {
+     "TP": 3,
+     "FP": 5,
+     "TN": 3,
+     "FN": 5,
+     "recall": 0.375,
+     "recall_ci": [
+      0.13684428473912286,
+      0.694257607346229
+     ],
+     "precision": 0.375,
+     "precision_ci": [
+      0.13684428473912286,
+      0.694257607346229
+     ],
+     "fpr": 0.625,
+     "fpr_ci": [
+      0.30574239265377096,
+      0.8631557152608771
+     ],
+     "f1": 0.375
+    },
+    "paired": {
+     "both_correct": 4,
+     "only_snyk": 6,
+     "only_semgrep": 2,
+     "both_wrong": 4,
+     "n": 16,
+     "mcnemar_p": 0.2890625,
+     "diff_snyk_minus_semgrep": 0.25,
+     "diff_ci": [
+      -0.0759754461171755,
+      0.5098458329309783
+     ]
+    }
+   },
+   "Weak Cryptography (CWE-327)": {
+    "snyk": {
+     "TP": 8,
+     "FP": 0,
+     "TN": 8,
+     "FN": 0,
+     "recall": 1.0,
+     "recall_ci": [
+      0.6755924316585924,
+      1.0
+     ],
+     "precision": 1.0,
+     "precision_ci": [
+      0.6755924316585924,
+      1.0
+     ],
+     "fpr": 0.0,
+     "fpr_ci": [
+      0.0,
+      0.3244075683414076
+     ],
+     "f1": 1.0
+    },
+    "semgrep": {
+     "TP": 8,
+     "FP": 0,
+     "TN": 8,
+     "FN": 0,
+     "recall": 1.0,
+     "recall_ci": [
+      0.6755924316585924,
+      1.0
+     ],
+     "precision": 1.0,
+     "precision_ci": [
+      0.6755924316585924,
+      1.0
+     ],
+     "fpr": 0.0,
+     "fpr_ci": [
+      0.0,
+      0.3244075683414076
+     ],
+     "f1": 1.0
+    },
+    "paired": {
+     "both_correct": 16,
+     "only_snyk": 0,
+     "only_semgrep": 0,
+     "both_wrong": 0,
+     "n": 16,
+     "mcnemar_p": 1.0,
+     "diff_snyk_minus_semgrep": 0.0,
+     "diff_ci": [
+      -0.19360768299740494,
+      0.19360768299740494
+     ]
+    }
+   },
+   "Weak Hashing (CWE-328)": {
+    "snyk": {
+     "TP": 6,
+     "FP": 0,
+     "TN": 8,
+     "FN": 2,
+     "recall": 0.75,
+     "recall_ci": [
+      0.40927542792725174,
+      0.9285207879020445
+     ],
+     "precision": 1.0,
+     "precision_ci": [
+      0.6096657083436265,
+      1.0
+     ],
+     "fpr": 0.0,
+     "fpr_ci": [
+      0.0,
+      0.3244075683414076
+     ],
+     "f1": 0.8571428571428571
+    },
+    "semgrep": {
+     "TP": 6,
+     "FP": 0,
+     "TN": 8,
+     "FN": 2,
+     "recall": 0.75,
+     "recall_ci": [
+      0.40927542792725174,
+      0.9285207879020445
+     ],
+     "precision": 1.0,
+     "precision_ci": [
+      0.6096657083436265,
+      1.0
+     ],
+     "fpr": 0.0,
+     "fpr_ci": [
+      0.0,
+      0.3244075683414076
+     ],
+     "f1": 0.8571428571428571
+    },
+    "paired": {
+     "both_correct": 14,
+     "only_snyk": 0,
+     "only_semgrep": 0,
+     "both_wrong": 2,
+     "n": 16,
+     "mcnemar_p": 1.0,
+     "diff_snyk_minus_semgrep": 0.0,
+     "diff_ci": [
+      -0.1452057622480536,
+      0.1452057622480536
+     ]
+    }
+   },
+   "Weak Randomness (CWE-330)": {
+    "snyk": {
+     "TP": 8,
+     "FP": 0,
+     "TN": 8,
+     "FN": 0,
+     "recall": 1.0,
+     "recall_ci": [
+      0.6755924316585924,
+      1.0
+     ],
+     "precision": 1.0,
+     "precision_ci": [
+      0.6755924316585924,
+      1.0
+     ],
+     "fpr": 0.0,
+     "fpr_ci": [
+      0.0,
+      0.3244075683414076
+     ],
+     "f1": 1.0
+    },
+    "semgrep": {
+     "TP": 8,
+     "FP": 0,
+     "TN": 8,
+     "FN": 0,
+     "recall": 1.0,
+     "recall_ci": [
+      0.6755924316585924,
+      1.0
+     ],
+     "precision": 1.0,
+     "precision_ci": [
+      0.6755924316585924,
+      1.0
+     ],
+     "fpr": 0.0,
+     "fpr_ci": [
+      0.0,
+      0.3244075683414076
+     ],
+     "f1": 1.0
+    },
+    "paired": {
+     "both_correct": 16,
+     "only_snyk": 0,
+     "only_semgrep": 0,
+     "both_wrong": 0,
+     "n": 16,
+     "mcnemar_p": 1.0,
+     "diff_snyk_minus_semgrep": 0.0,
+     "diff_ci": [
+      -0.19360768299740494,
+      0.19360768299740494
+     ]
+    }
+   }
+  },
+  "bootstrap_diff_ci": [
+   0.0,
+   0.1640625
+  ]
+ },
+ "audit": {
+  "snyk": {
+   "rule_fired_on_n_samples": {
+    "java/NoHardcodedCredentials": 16,
+    "java/ServerInformationExposure": 16,
+    "java/PT": 10,
+    "java/InsecureHash": 6,
+    "java/TrustBoundaryViolation": 12,
+    "java/XSS": 20,
+    "java/InsecureSecret": 8,
+    "java/Sqli": 11,
+    "java/InsecureCipher": 8,
+    "java/EnvCommandInjection": 5,
+    "java/CommandInjection": 4
+   },
+   "off_target_samples": {
+    "java/NoHardcodedCredentials": 16,
+    "java/ServerInformationExposure": 16,
+    "java/InsecureHash": 6,
+    "java/XSS": 11
+   },
+   "off_target_on_clean": {
+    "java/NoHardcodedCredentials": 8,
+    "java/ServerInformationExposure": 8,
+    "java/XSS": 5
+   },
+   "rules_never_in_any_target_category": [
+    "java/InsecureHash",
+    "java/NoHardcodedCredentials",
+    "java/ServerInformationExposure"
+   ]
+  },
+  "semgrep": {
+   "rule_fired_on_n_samples": {
+    "tainted-cmd-from-http-request": 14,
+    "httpservlet-path-traversal": 14,
+    "use-of-sha1": 5,
+    "no-direct-response-writer": 22,
+    "tainted-session-from-http-request": 8,
+    "weak-random": 8,
+    "jdbc-sqli": 6,
+    "tainted-sql-from-http-request": 13,
+    "des-is-deprecated": 8,
+    "desede-is-deprecated": 8,
+    "command-injection-process-builder": 3,
+    "use-of-md5": 1
+   },
+   "off_target_samples": {
+    "no-direct-response-writer": 12,
+    "des-is-deprecated": 8,
+    "desede-is-deprecated": 8
+   },
+   "off_target_on_clean": {
+    "no-direct-response-writer": 6
+   },
+   "rules_never_in_any_target_category": [
+    "des-is-deprecated",
+    "desede-is-deprecated"
+   ]
+  }
+ }
+}
