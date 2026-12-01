@@ -1,0 +1,129 @@
+sample_id,cwe_category,ground_truth,trial
+BenchmarkTest01618,Trust Boundary Violation (CWE-501),Vulnerable,0
+BenchmarkTest02076,Weak Randomness (CWE-330),Clean,1
+BenchmarkTest01169,Weak Hashing (CWE-328),Clean,0
+BenchmarkTest00739,Command Injection (CWE-78),Clean,1
+BenchmarkTest00901,Weak Randomness (CWE-330),Vulnerable,0
+BenchmarkTest01835,Path Traversal (CWE-22),Vulnerable,0
+BenchmarkTest00114,SQL Injection (CWE-89),Clean,0
+BenchmarkTest00864,Path Traversal (CWE-22),Clean,0
+BenchmarkTest00652,Weak Randomness (CWE-330),Vulnerable,0
+BenchmarkTest00875,Weak Hashing (CWE-328),Vulnerable,0
+BenchmarkTest00690,Weak Cryptography (CWE-327),Clean,1
+BenchmarkTest02466,Path Traversal (CWE-22),Vulnerable,0
+BenchmarkTest01189,Command Injection (CWE-78),Clean,0
+BenchmarkTest02682,Cross-Site Scripting / XSS (CWE-79),Clean,0
+BenchmarkTest01669,Cross-Site Scripting / XSS (CWE-79),Clean,0
+BenchmarkTest02666,Path Traversal (CWE-22),Clean,0
+BenchmarkTest01177,Cross-Site Scripting / XSS (CWE-79),Vulnerable,0
+BenchmarkTest02110,Path Traversal (CWE-22),Clean,0
+BenchmarkTest00868,Weak Hashing (CWE-328),Vulnerable,0
+BenchmarkTest02304,Path Traversal (CWE-22),Vulnerable,0
+BenchmarkTest00463,Weak Hashing (CWE-328),Clean,0
+BenchmarkTest02106,Path Traversal (CWE-22),Vulnerable,1
+BenchmarkTest01410,Weak Hashing (CWE-328),Clean,0
+BenchmarkTest01269,Command Injection (CWE-78),Clean,0
+BenchmarkTest00531,Weak Hashing (CWE-328),Vulnerable,0
+BenchmarkTest02388,Weak Hashing (CWE-328),Vulnerable,0
+BenchmarkTest00224,Weak Hashing (CWE-328),Clean,0
+BenchmarkTest00550,Cross-Site Scripting / XSS (CWE-79),Clean,0
+BenchmarkTest00642,Cross-Site Scripting / XSS (CWE-79),Vulnerable,0
+BenchmarkTest00930,SQL Injection (CWE-89),Clean,0
+BenchmarkTest02070,Command Injection (CWE-78),Vulnerable,0
+BenchmarkTest01498,Path Traversal (CWE-22),Vulnerable,0
+BenchmarkTest00120,Weak Cryptography (CWE-327),Vulnerable,0
+BenchmarkTest02274,SQL Injection (CWE-89),Clean,0
+BenchmarkTest00858,Weak Cryptography (CWE-327),Clean,0
+BenchmarkTest00278,Cross-Site Scripting / XSS (CWE-79),Clean,0
+BenchmarkTest00283,Cross-Site Scripting / XSS (CWE-79),Clean,0
+BenchmarkTest02192,Weak Cryptography (CWE-327),Vulnerable,0
+BenchmarkTest00738,Command Injection (CWE-78),Clean,0
+BenchmarkTest00946,Weak Cryptography (CWE-327),Vulnerable,0
+BenchmarkTest01926,Cross-Site Scripting / XSS (CWE-79),Vulnerable,0
+BenchmarkTest00364,Path Traversal (CWE-22),Clean,0
+BenchmarkTest02694,Cross-Site Scripting / XSS (CWE-79),Clean,1
+BenchmarkTest02474,Weak Hashing (CWE-328),Vulnerable,1
+BenchmarkTest01503,Weak Hashing (CWE-328),Vulnerable,0
+BenchmarkTest02454,SQL Injection (CWE-89),Vulnerable,0
+BenchmarkTest01218,SQL Injection (CWE-89),Clean,0
+BenchmarkTest00923,Trust Boundary Violation (CWE-501),Clean,0
+BenchmarkTest01927,Cross-Site Scripting / XSS (CWE-79),Vulnerable,0
+BenchmarkTest02043,Weak Hashing (CWE-328),Clean,0
+BenchmarkTest00216,Path Traversal (CWE-22),Vulnerable,0
+BenchmarkTest01992,Weak Randomness (CWE-330),Vulnerable,0
+BenchmarkTest00494,Command Injection (CWE-78),Clean,0
+BenchmarkTest00526,Path Traversal (CWE-22),Vulnerable,0
+BenchmarkTest01176,Cross-Site Scripting / XSS (CWE-79),Clean,0
+BenchmarkTest02625,SQL Injection (CWE-89),Vulnerable,0
+BenchmarkTest02720,Weak Randomness (CWE-330),Clean,0
+BenchmarkTest00444,Weak Cryptography (CWE-327),Clean,0
+BenchmarkTest02516,Command Injection (CWE-78),Vulnerable,0
+BenchmarkTest01145,Trust Boundary Violation (CWE-501),Clean,0
+BenchmarkTest02657,SQL Injection (CWE-89),Clean,0
+BenchmarkTest00482,Weak Randomness (CWE-330),Vulnerable,0
+BenchmarkTest02533,SQL Injection (CWE-89),Vulnerable,0
+BenchmarkTest00211,Weak Cryptography (CWE-327),Clean,0
+BenchmarkTest00238,Weak Randomness (CWE-330),Vulnerable,0
+BenchmarkTest02165,Trust Boundary Violation (CWE-501),Vulnerable,0
+BenchmarkTest02460,Weak Cryptography (CWE-327),Clean,0
+BenchmarkTest01742,Weak Cryptography (CWE-327),Vulnerable,0
+BenchmarkTest00077,Command Injection (CWE-78),Vulnerable,0
+BenchmarkTest00056,Weak Cryptography (CWE-327),Vulnerable,0
+BenchmarkTest01959,Trust Boundary Violation (CWE-501),Clean,0
+BenchmarkTest02527,Trust Boundary Violation (CWE-501),Vulnerable,0
+BenchmarkTest02086,Trust Boundary Violation (CWE-501),Clean,1
+BenchmarkTest02346,Weak Randomness (CWE-330),Clean,0
+BenchmarkTest00397,Weak Randomness (CWE-330),Vulnerable,1
+BenchmarkTest01791,Command Injection (CWE-78),Clean,0
+BenchmarkTest00408,Command Injection (CWE-78),Clean,0
+BenchmarkTest00346,Weak Hashing (CWE-328),Vulnerable,0
+BenchmarkTest01873,Trust Boundary Violation (CWE-501),Clean,0
+BenchmarkTest01563,Weak Cryptography (CWE-327),Clean,0
+BenchmarkTest02203,Path Traversal (CWE-22),Clean,0
+BenchmarkTest02297,Weak Cryptography (CWE-327),Clean,0
+BenchmarkTest00274,Weak Hashing (CWE-328),Vulnerable,0
+BenchmarkTest01973,SQL Injection (CWE-89),Clean,1
+BenchmarkTest00425,Trust Boundary Violation (CWE-501),Vulnerable,0
+BenchmarkTest00856,Weak Cryptography (CWE-327),Vulnerable,1
+BenchmarkTest02523,Trust Boundary Violation (CWE-501),Clean,0
+BenchmarkTest02511,Command Injection (CWE-78),Vulnerable,0
+BenchmarkTest01920,Cross-Site Scripting / XSS (CWE-79),Vulnerable,0
+BenchmarkTest02600,Cross-Site Scripting / XSS (CWE-79),Vulnerable,0
+BenchmarkTest01624,SQL Injection (CWE-89),Vulnerable,0
+BenchmarkTest01142,Trust Boundary Violation (CWE-501),Clean,0
+BenchmarkTest01799,Weak Randomness (CWE-330),Clean,0
+BenchmarkTest00254,Weak Cryptography (CWE-327),Vulnerable,0
+BenchmarkTest01673,Command Injection (CWE-78),Vulnerable,0
+BenchmarkTest01700,Weak Randomness (CWE-330),Clean,0
+BenchmarkTest00754,Trust Boundary Violation (CWE-501),Vulnerable,0
+BenchmarkTest01550,Trust Boundary Violation (CWE-501),Vulnerable,0
+BenchmarkTest01880,SQL Injection (CWE-89),Clean,0
+BenchmarkTest00496,Command Injection (CWE-78),Vulnerable,0
+BenchmarkTest01611,Weak Randomness (CWE-330),Clean,0
+BenchmarkTest00623,Path Traversal (CWE-22),Vulnerable,0
+BenchmarkTest00212,Weak Cryptography (CWE-327),Clean,0
+BenchmarkTest02090,SQL Injection (CWE-89),Vulnerable,0
+BenchmarkTest01937,Command Injection (CWE-78),Clean,0
+BenchmarkTest02379,Path Traversal (CWE-22),Clean,0
+BenchmarkTest02264,SQL Injection (CWE-89),Vulnerable,1
+BenchmarkTest00252,Trust Boundary Violation (CWE-501),Clean,0
+BenchmarkTest02016,Trust Boundary Violation (CWE-501),Vulnerable,1
+BenchmarkTest00368,Weak Randomness (CWE-330),Vulnerable,0
+BenchmarkTest00699,Path Traversal (CWE-22),Clean,0
+BenchmarkTest00197,SQL Injection (CWE-89),Clean,0
+BenchmarkTest01192,Command Injection (CWE-78),Vulnerable,1
+BenchmarkTest01981,Weak Cryptography (CWE-327),Vulnerable,0
+BenchmarkTest01004,SQL Injection (CWE-89),Vulnerable,0
+BenchmarkTest00915,Weak Randomness (CWE-330),Clean,0
+BenchmarkTest01912,Weak Hashing (CWE-328),Clean,0
+BenchmarkTest02327,Cross-Site Scripting / XSS (CWE-79),Vulnerable,1
+BenchmarkTest00661,Weak Randomness (CWE-330),Clean,0
+BenchmarkTest02215,Weak Hashing (CWE-328),Clean,0
+BenchmarkTest01121,Weak Hashing (CWE-328),Clean,1
+BenchmarkTest01915,Cross-Site Scripting / XSS (CWE-79),Clean,0
+BenchmarkTest01081,Trust Boundary Violation (CWE-501),Vulnerable,0
+BenchmarkTest01090,SQL Injection (CWE-89),Vulnerable,0
+BenchmarkTest02026,Path Traversal (CWE-22),Clean,1
+BenchmarkTest02433,Command Injection (CWE-78),Vulnerable,0
+BenchmarkTest02598,Cross-Site Scripting / XSS (CWE-79),Vulnerable,0
+BenchmarkTest01858,Weak Randomness (CWE-330),Vulnerable,0

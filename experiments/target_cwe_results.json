@@ -1679,6 +1679,10 @@
     "des-is-deprecated",
     "desede-is-deprecated"
    ]
+  },
+  "unmapped_rules": {
+   "snyk": [],
+   "semgrep": []
   }
  }
 }

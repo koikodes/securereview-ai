@@ -103,6 +103,9 @@ for tool, table in (("snyk", M.SNYK_RULE_CWE), ("semgrep", M.SEMGREP_RULE_CWE)):
             if not any(c in targets for c in table.get(n, [])): never[n] += 1
     audit[tool] = {"rule_fired_on_n_samples": dict(tot), "off_target_samples": dict(off), "off_target_on_clean": dict(clean_off),
                    "rules_never_in_any_target_category": sorted(never)}
+unmapped = {t: sorted({n for r in rows for n in rules(r, t)} - set((M.SNYK_RULE_CWE if t == "snyk" else M.SEMGREP_RULE_CWE))) for t in ("snyk", "semgrep")}
+audit["unmapped_rules"] = unmapped  # rules with no CWE in the frozen mapping; they cannot match a target
+if any(unmapped.values()): print("WARNING: rules not in the mapping (they count as no CWE):", unmapped)
 results["audit"] = audit
 json.dump(results, open(os.path.join(OUT, "target_cwe_results.json"), "w"), indent=1)
 
