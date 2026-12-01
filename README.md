@@ -11,7 +11,7 @@ Pipeline: Benchmark dataset -> AI reviewer -> Static baseline -> Ground truth co
 
 | Member | Contribution |
 |---|---|
-| Hermajesty Williamson | Designed and built the system (loader, orchestrator, scoring and statistics, dashboard), integrated and ran the real tools, tests, documentation |
+| HerMajesty Williamson | Designed and built the system (loader, orchestrator, scoring and statistics, dashboard), integrated and ran the real tools, tests, documentation |
 | Alston Williams | Feedback and project architecture |
 | Jabari Staton | Feedback and project architecture |
 
@@ -102,7 +102,7 @@ Configuration variables are listed in `.env.example`. Never commit a Snyk token 
 python3 -m unittest discover -s tests -v
 ```
 
-20 tests (19 run as root on Linux; one file-permission test is skipped when run as root).
+26 tests (25 run as root on Linux; one file-permission test is skipped when run as root).
 
 ## Real run results (20 Nov 2026)
 
@@ -113,7 +113,21 @@ Run d469d750, 272 samples, 0 errors on both tools after retrying 25 Semgrep time
 | Snyk Code 1.1309.0 | 0.941 | 0.650 | 0.769 | 0.507 |
 | Semgrep 1.136.0 | 0.904 | 0.680 | 0.776 | 0.426 |
 
-The overall difference is not significant (McNemar p = 0.57). By category, Snyk is better on CWE-22, 79, 89 and Semgrep is better on CWE-327 and 330. Two generic Snyk rules (ServerInformationExposure, NoHardcodedCredentials) are unrelated to the benchmark category and inflate its false positives; a post hoc scoring without them is reported in the paper and report, labeled post hoc. Per-sample data: `experiments/per_sample_d469d750.csv`; environment record: `experiments/run_record_d469d750.json`.
+The overall difference is not significant (McNemar p = 0.57) when any finding counts as a detection. Per-sample data: `experiments/per_sample_d469d750.csv`; environment record: `experiments/run_record_d469d750.json`.
+
+### Target-CWE scoring (added for the ICCA revision)
+
+A second scoring rule counts a finding only if its CWE matches the sample's category. The rule-to-CWE mapping and policy are in `scoring/cwe_mapping.py` (committed before the target-CWE results were computed, but after the any-finding results were known). Snyk's CWE for each rule was read from its stored SARIF output (`experiments/snyk_rule_cwe_d469d750.csv`). Re-score with `python3 experiments/target_cwe_scoring.py`; results are in `experiments/target_cwe_results.json` and `target_cwe_summary.md`.
+
+| Scoring | Snyk F1 | Semgrep F1 | Difference in share correct (95% CI) | McNemar p |
+|---|---|---|---|---|
+| Any finding | 0.769 | 0.776 | -0.022 (-0.085 to +0.042) | 0.57 |
+| Target CWE, strict | 0.817 | 0.694 | +0.132 (+0.071 to +0.193) | < 0.001 |
+| Target CWE, lenient (326 for 327, 916 for 328) | 0.856 | 0.766 | +0.107 (+0.058 to +0.156) | < 0.001 |
+
+### Held-out validation (128 new samples)
+
+`experiments/heldout/` holds the protocol (written before the run), the sample list (seed 2026, none from the original 272), the runner (records per-sample times and retries), and the results (`per_sample_heldout.csv`, scored in `target_cwe_summary.md` there). Any-finding: no difference (p = 0.28). Target-CWE strict: +0.094 (95% CI -0.007 to +0.192, p = 0.10), the same direction but not significant. The per-category advantages for XSS, path traversal and SQL injection from the first run did not repeat; the CWE-labeling effects (Semgrep reports CWE-326 for DES, Snyk reports CWE-916 for weak hashing) did. To rerun: `SECUREREVIEW_REAL=1 SEMGREP_CONFIG=<semgrep-rules>/java python3 experiments/heldout/run_heldout.py <BenchmarkJava>` (add `--trial` for 16 samples).
 
 ## Project structure
 
@@ -124,7 +138,9 @@ scoring/             classification, metrics, statistics
 dashboard/           Streamlit dashboard
 data/                loader, OWASP sample preparation, test_data/
 Database_Scripts/    schema.sql
-experiments/         compare, export, retry scripts and the recorded run
+experiments/         compare, export, retry scripts, the recorded run, target-CWE scoring
+experiments/heldout/ held-out protocol, sample list, runner and results
+scoring/cwe_mapping.py  rule-to-CWE mapping and target-CWE policy
 tests/               unit and regression tests
 .env.example         configuration example
 ```
@@ -133,7 +149,7 @@ tests/               unit and regression tests
 
 - Snyk Code is an AI-assisted analyzer, not a prompt-driven LLM. No generative LLM was evaluated.
 - OWASP Benchmark is synthetic, Java only, and may overstate real-world performance. Each tool was run once.
-- Scoring counts any finding as a flag, not only findings matching the sample's CWE.
+- Two scoring rules are reported (any finding, and target CWE); the target-CWE mapping was fixed after the any-finding results were known. The held-out sample (128) is too small to confirm the first-run target-CWE difference.
 - Snyk Code uploads code to Snyk's cloud; do not scan private code without permission.
 - No login: the dashboard is read-only and meant for local use. Not tested on Windows.
 - Open minor issues BUG-06, 08 and 09 (dashboard first-load write, adding a third tool needs more than one adapter, a deprecated Streamlit setting) do not affect scoring; see the report.
