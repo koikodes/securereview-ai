@@ -34,3 +34,24 @@ def paired_correctness(results_a, results_b):
         if a_ok and not b_ok: b += 1
         elif b_ok and not a_ok: c += 1
     return b, c
+
+
+def paired_difference_ci(a, b, c, d, z=1.959964):
+    """
+    Newcombe (1998, method 10) 95% interval for the difference in two paired proportions, p1 - p2,
+    where p1 = (a + b) / n is tool A's share correct and p2 = (a + c) / n is tool B's.
+    a = both correct, b = only A correct, c = only B correct, d = both wrong.
+    Returns (difference, low, high).
+    """
+    n = a + b + c + d
+    if n == 0:
+        return None, None, None
+    p1, p2 = (a + b) / n, (a + c) / n
+    l1, u1 = wilson_ci(a + b, n, z)
+    l2, u2 = wilson_ci(a + c, n, z)
+    den = (a + b) * (c + d) * (a + c) * (b + d)
+    phi = (a * d - b * c) / sqrt(den) if den > 0 else 0.0
+    D = p1 - p2
+    low = D - sqrt(max(0.0, (p1 - l1) ** 2 + (u2 - p2) ** 2 - 2 * phi * (p1 - l1) * (u2 - p2)))
+    high = D + sqrt(max(0.0, (u1 - p1) ** 2 + (p2 - l2) ** 2 - 2 * phi * (u1 - p1) * (p2 - l2)))
+    return D, low, high
