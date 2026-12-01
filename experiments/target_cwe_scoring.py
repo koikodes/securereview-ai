@@ -78,11 +78,8 @@ def bootstrap_diff(classes, B=5000, seed=42):
 policies = {
     "any_finding (original)": score(flag_any),
     "target_strict (PRIMARY)": score(make_flag_target("strict", M.SNYK_RULE_CWE)),
-    "target_related (sensitivity 1)": score(make_flag_target("related", M.SNYK_RULE_CWE)),
+    "target_related (sensitivity)": score(make_flag_target("related", M.SNYK_RULE_CWE)),
 }
-alt = dict(M.SNYK_RULE_CWE); alt.update(M.AMBIGUOUS_SNYK_ALTERNATIVE)
-policies["target_strict, ambiguous Snyk IDs strict (sensitivity 2)"] = score(make_flag_target("strict", alt))
-policies["target_related, ambiguous Snyk IDs strict (sensitivity 3)"] = score(make_flag_target("related", alt))
 
 cats = sorted({r["cwe_category"] for r in rows})
 results = {}

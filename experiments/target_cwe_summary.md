@@ -27,10 +27,10 @@ Paired: only Snyk correct 36, only Semgrep correct 42, McNemar exact p = 0.5716.
 
 | Tool | TP | FP | TN | FN | Recall (95% CI) | Precision (95% CI) | F1 | FPR (95% CI) |
 |---|---|---|---|---|---|---|---|---|
-| Snyk Code | 128 | 35 | 101 | 8 | 0.941 (0.888 to 0.970) | 0.785 (0.716 to 0.841) | 0.856 | 0.257 (0.191 to 0.337) |
+| Snyk Code | 118 | 35 | 101 | 18 | 0.868 (0.800 to 0.915) | 0.771 (0.699 to 0.831) | 0.817 | 0.257 (0.191 to 0.337) |
 | Semgrep | 101 | 54 | 82 | 35 | 0.743 (0.663 to 0.809) | 0.652 (0.574 to 0.722) | 0.694 | 0.397 (0.319 to 0.481) |
 
-Paired: only Snyk correct 56, only Semgrep correct 10, McNemar exact p = 6.901e-09. Difference in share correct (Snyk minus Semgrep) = +0.169, 95% CI (Newcombe) +0.114 to +0.224; bootstrap CI +0.114 to +0.224.
+Paired: only Snyk correct 56, only Semgrep correct 20, McNemar exact p = 4.369e-05. Difference in share correct (Snyk minus Semgrep) = +0.132, 95% CI (Newcombe) +0.071 to +0.193; bootstrap CI +0.070 to +0.195.
 
 | Category | Snyk recall | Snyk FPR | Semgrep recall | Semgrep FPR | Only Snyk right | Only Semgrep right | McNemar p |
 |---|---|---|---|---|---|---|---|
@@ -40,10 +40,10 @@ Paired: only Snyk correct 56, only Semgrep correct 10, McNemar exact p = 6.901e-
 | SQL Injection (CWE-89) | 1.000 | 0.353 | 0.941 | 0.706 | 7 | 0 | 0.0156 |
 | Trust Boundary Violation (CWE-501) | 1.000 | 0.588 | 0.706 | 0.294 | 6 | 6 | 1 |
 | Weak Cryptography (CWE-327) | 1.000 | 0.000 | 0.000 | 0.000 | 17 | 0 | 1.53e-05 |
-| Weak Hashing (CWE-328) | 0.588 | 0.000 | 0.588 | 0.000 | 0 | 0 | 1 |
+| Weak Hashing (CWE-328) | 0.000 | 0.000 | 0.588 | 0.000 | 0 | 10 | 0.00195 |
 | Weak Randomness (CWE-330) | 1.000 | 0.000 | 1.000 | 0.000 | 0 | 0 | 1 |
 
-## target_related (sensitivity 1)
+## target_related (sensitivity)
 
 | Tool | TP | FP | TN | FN | Recall (95% CI) | Precision (95% CI) | F1 | FPR (95% CI) |
 |---|---|---|---|---|---|---|---|---|
@@ -63,49 +63,9 @@ Paired: only Snyk correct 39, only Semgrep correct 10, McNemar exact p = 3.846e-
 | Weak Hashing (CWE-328) | 0.588 | 0.000 | 0.588 | 0.000 | 0 | 0 | 1 |
 | Weak Randomness (CWE-330) | 1.000 | 0.000 | 1.000 | 0.000 | 0 | 0 | 1 |
 
-## target_strict, ambiguous Snyk IDs strict (sensitivity 2)
-
-| Tool | TP | FP | TN | FN | Recall (95% CI) | Precision (95% CI) | F1 | FPR (95% CI) |
-|---|---|---|---|---|---|---|---|---|
-| Snyk Code | 101 | 35 | 101 | 35 | 0.743 (0.663 to 0.809) | 0.743 (0.663 to 0.809) | 0.743 | 0.257 (0.191 to 0.337) |
-| Semgrep | 101 | 54 | 82 | 35 | 0.743 (0.663 to 0.809) | 0.652 (0.574 to 0.722) | 0.694 | 0.397 (0.319 to 0.481) |
-
-Paired: only Snyk correct 56, only Semgrep correct 37, McNemar exact p = 0.06139. Difference in share correct (Snyk minus Semgrep) = +0.070, 95% CI (Newcombe) +0.001 to +0.138; bootstrap CI +0.000 to +0.140.
-
-| Category | Snyk recall | Snyk FPR | Semgrep recall | Semgrep FPR | Only Snyk right | Only Semgrep right | McNemar p |
-|---|---|---|---|---|---|---|---|
-| Command Injection (CWE-78) | 1.000 | 0.529 | 1.000 | 0.882 | 8 | 2 | 0.109 |
-| Cross-Site Scripting / XSS (CWE-79) | 0.941 | 0.118 | 0.882 | 0.529 | 9 | 1 | 0.0215 |
-| Path Traversal (CWE-22) | 1.000 | 0.471 | 0.824 | 0.765 | 9 | 1 | 0.0215 |
-| SQL Injection (CWE-89) | 1.000 | 0.353 | 0.941 | 0.706 | 7 | 0 | 0.0156 |
-| Trust Boundary Violation (CWE-501) | 1.000 | 0.588 | 0.706 | 0.294 | 6 | 6 | 1 |
-| Weak Cryptography (CWE-327) | 1.000 | 0.000 | 0.000 | 0.000 | 17 | 0 | 1.53e-05 |
-| Weak Hashing (CWE-328) | 0.000 | 0.000 | 0.588 | 0.000 | 0 | 10 | 0.00195 |
-| Weak Randomness (CWE-330) | 0.000 | 0.000 | 1.000 | 0.000 | 0 | 17 | 1.53e-05 |
-
-## target_related, ambiguous Snyk IDs strict (sensitivity 3)
-
-| Tool | TP | FP | TN | FN | Recall (95% CI) | Precision (95% CI) | F1 | FPR (95% CI) |
-|---|---|---|---|---|---|---|---|---|
-| Snyk Code | 101 | 35 | 101 | 35 | 0.743 (0.663 to 0.809) | 0.743 (0.663 to 0.809) | 0.743 | 0.257 (0.191 to 0.337) |
-| Semgrep | 118 | 54 | 82 | 18 | 0.868 (0.800 to 0.915) | 0.686 (0.613 to 0.751) | 0.766 | 0.397 (0.319 to 0.481) |
-
-Paired: only Snyk correct 39, only Semgrep correct 37, McNemar exact p = 0.9088. Difference in share correct (Snyk minus Semgrep) = +0.007, 95% CI (Newcombe) -0.055 to +0.070; bootstrap CI -0.055 to +0.070.
-
-| Category | Snyk recall | Snyk FPR | Semgrep recall | Semgrep FPR | Only Snyk right | Only Semgrep right | McNemar p |
-|---|---|---|---|---|---|---|---|
-| Command Injection (CWE-78) | 1.000 | 0.529 | 1.000 | 0.882 | 8 | 2 | 0.109 |
-| Cross-Site Scripting / XSS (CWE-79) | 0.941 | 0.118 | 0.882 | 0.529 | 9 | 1 | 0.0215 |
-| Path Traversal (CWE-22) | 1.000 | 0.471 | 0.824 | 0.765 | 9 | 1 | 0.0215 |
-| SQL Injection (CWE-89) | 1.000 | 0.353 | 0.941 | 0.706 | 7 | 0 | 0.0156 |
-| Trust Boundary Violation (CWE-501) | 1.000 | 0.588 | 0.706 | 0.294 | 6 | 6 | 1 |
-| Weak Cryptography (CWE-327) | 1.000 | 0.000 | 1.000 | 0.000 | 0 | 0 | 1 |
-| Weak Hashing (CWE-328) | 0.000 | 0.000 | 0.588 | 0.000 | 0 | 10 | 0.00195 |
-| Weak Randomness (CWE-330) | 0.000 | 0.000 | 1.000 | 0.000 | 0 | 17 | 1.53e-05 |
-
 ## Audit: alerts outside the sample's target CWE (same definition for both tools)
 
-**snyk**: rules never in any benchmark target category: ['java/NoHardcodedCredentials', 'java/ServerInformationExposure', 'java/UserControlledFormatString']
+**snyk**: rules never in any benchmark target category: ['java/InsecureHash', 'java/NoHardcodedCredentials', 'java/ServerInformationExposure', 'java/UserControlledFormatString']
 | Rule | Samples where it fired | Off-target | Off-target on clean samples |
 |---|---|---|---|
 | java/XSS | 43 | 25 | 10 |
@@ -118,7 +78,7 @@ Paired: only Snyk correct 39, only Semgrep correct 37, McNemar exact p = 0.9088.
 | java/InsecureSecret | 17 | 0 | 0 |
 | java/CommandInjection | 15 | 0 | 0 |
 | java/EnvCommandInjection | 11 | 0 | 0 |
-| java/InsecureHash | 10 | 0 | 0 |
+| java/InsecureHash | 10 | 10 | 0 |
 | java/UserControlledFormatString | 3 | 3 | 1 |
 
 **semgrep**: rules never in any benchmark target category: ['des-is-deprecated', 'desede-is-deprecated']

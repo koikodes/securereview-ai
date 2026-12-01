@@ -14,8 +14,8 @@ Rule-to-CWE sources:
   * Semgrep: the `cwe` metadata in the pinned rules (semgrep-rules commit a5ad171).
   * Snyk Code: the CWE listed on Snyk's public Java rules page for the matching rule name
     (https://docs.snyk.io/scan-fix-and-prevent/scan-with-snyk/snyk-code/snyk-code-security-rules/java-rules).
-    That page lists rule names, not IDs like java/PT, so IDs were matched to names. Two IDs are ambiguous
-    and are handled by AMBIGUOUS_SNYK below (a documented assumption plus a stricter alternative).
+    That page lists rule names, not IDs like java/PT, so IDs were matched to names. Two IDs were not named there; their CWEs were then confirmed from stored output
+    (InsecureHash=916, InsecureSecret=330).
 """
 
 TARGET_CWE = {
@@ -56,20 +56,17 @@ SNYK_RULE_CWE = {
     "java/UserControlledFormatString": [134],
     "java/ServerInformationExposure": [209],
     "java/NoHardcodedCredentials": [798],
-    # Ambiguous: not named on the docs page. Primary assumption by rule name (documented), alternative below.
-    "java/InsecureHash": [328],
+    # Not named on the docs page. Confirmed 2026-12-01 from the stored SARIF of run d469d750
+    # (experiments/snyk_rule_cwe_d469d750.csv): InsecureHash reports CWE-916, InsecureSecret reports CWE-330.
+    # An earlier version of this file assumed CWE-328 for InsecureHash by name; the output showed that was wrong.
+    "java/InsecureHash": [916],
     "java/InsecureSecret": [330],
-}
-# Stricter alternative for the two ambiguous Snyk IDs, used as a sensitivity analysis:
-AMBIGUOUS_SNYK_ALTERNATIVE = {
-    "java/InsecureHash": [916],            # docs list only "Password Hash With Insufficient Computational Effort"
-    "java/InsecureSecret": [547],          # docs list "Hardcoded Secret"
 }
 
 # Parent/child pairs in the CWE hierarchy that count as a match under the PRIMARY policy
 CHILD_OF_TARGET = {22: {23, 36}}
 # Extra relations used only by the SENSITIVITY policy
-RELATED = {327: {326}}
+RELATED = {327: {326}, 328: {916}}
 
 def matches_target(target, cwes, policy="strict"):
     ok = {target} | CHILD_OF_TARGET.get(target, set())
