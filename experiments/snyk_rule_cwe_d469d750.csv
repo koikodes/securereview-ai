@@ -1,0 +1,13 @@
+rule_id,rule_name,cwe,samples_fired,levels
+java/XSS,XSS,CWE-79,43,error
+java/ServerInformationExposure,ServerInformationExposure,CWE-209,34,warning
+java/NoHardcodedCredentials,NoHardcodedCredentials,CWE-798,34,note
+java/TrustBoundaryViolation,TrustBoundaryViolation,CWE-501,27,note
+java/PT,PT,CWE-23,25,error
+java/Sqli,Sqli,CWE-89,23,error
+java/InsecureCipher,InsecureCipher,CWE-327,17,error
+java/InsecureSecret,InsecureSecret,CWE-330,17,error
+java/CommandInjection,CommandInjection,CWE-78,15,error
+java/EnvCommandInjection,EnvCommandInjection,CWE-78,11,note
+java/InsecureHash,InsecureHash,CWE-916,10,note
+java/UserControlledFormatString,UserControlledFormatString,CWE-134,3,warning
